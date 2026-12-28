@@ -38,6 +38,15 @@
     .error{color:#a52626;font-size:.83rem;min-height:1.25rem}
     .hero-photo{position:relative;min-height:475px;border-radius:28px;overflow:hidden}
     .hero-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+    @keyframes activityFloatIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .activity-card{animation:activityFloatIn .75s cubic-bezier(.2,.7,.2,1) both;transition:transform .25s ease,box-shadow .25s ease}
+    .activity-card:nth-child(2){animation-delay:.08s}
+    .activity-card:nth-child(3){animation-delay:.16s}
+    .activity-card:nth-child(4){animation-delay:.24s}
+    .activity-card:nth-child(5){animation-delay:.32s}
+    .activity-card:nth-child(6){animation-delay:.40s}
+    .activity-card:hover{transform:translateY(-6px);box-shadow:0 14px 28px #102b5220}
+    @media(prefers-reduced-motion:reduce){.activity-card{animation:none!important;transition:none!important}}
     @keyframes scheduleRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
     @keyframes scheduleIconPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
     .schedule-card{animation:scheduleRise .7s ease both}
@@ -63,11 +72,11 @@
  <body data-template-id="__page-root" class="w-full" style="background: rgb(255, 255, 255);">
   <header data-template-id="site-header" class="canva-header sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur" style="background: rgb(255, 255, 255);">
    <div class="wrap flex min-h-[75px] items-center justify-between gap-4"><a href="#home" class="flex items-center gap-3 font-bold text-[#102b52]" aria-label="Bemcru Learning Center, home"> <img src="bemcrulogo.jpeg" alt="Bemcru Learning Center logo" class="h-10 w-10 rounded-xl object-contain" width="40" height="40"> <span data-template-id="brand-name" class="canva-text leading-tight" style="color: rgb(16, 43, 82); font-weight: 700; font-style: normal; font-size: 16px;">Bemcru Learning Center</span> </a>
-    <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-5 text-sm font-semibold"><a href="#about">About</a><a href="#classes">Classes</a><a href="#fees">Fees</a><a href="#staff">Tutors</a><a href="#activities">Experience</a><a href="#timetable">Timetable</a><a href="#contact">Contact</a><a href="#portal">Portal</a>
+    <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-5 text-sm font-semibold"><a href="#about">About</a><a href="#classes">Classes</a><a href="#fees">Fees</a><a href="#staff">Tutors</a><a href="#activities">Experience</a><a href="#contact">Contact</a><a href="#portal">Portal</a>
     </nav><a data-template-id="header-register" href="#registration" class="canva-button button button-primary hidden lg:inline-flex" style="background: rgb(21, 87, 165); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Register Online</a> <button id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden rounded-lg border border-slate-300 p-2 text-[#102b52]"><i data-lucide="menu" aria-hidden="true" class="h-5 w-5"></i></button>
    </div>
    <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-slate-200 bg-white px-6 py-4">
-    <div class="flex flex-col gap-4 font-semibold"><a href="#about">About</a><a href="#classes">Classes</a><a href="#fees">Fees</a><a href="#staff">Tutors</a><a href="#activities">Experience</a><a href="#timetable">Timetable</a><a href="#contact">Contact</a><a href="#portal">Portal</a><a href="#registration">Register Online</a>
+    <div class="flex flex-col gap-4 font-semibold"><a href="#about">About</a><a href="#classes">Classes</a><a href="#fees">Fees</a><a href="#staff">Tutors</a><a href="#activities">Experience</a><a href="#contact">Contact</a><a href="#portal">Portal</a><a href="#registration">Register Online</a>
     </div>
    </nav>
   </header>
@@ -283,7 +292,7 @@
      <p class="eyebrow">Beyond the lesson</p>
      <h2 data-template-id="activities-title" class="canva-text mt-2 text-[#102b52]" style="color: rgb(16, 43, 82); font-weight: 700; font-style: normal; font-size: 24px;">Activities &amp; learner experience</h2>
      <div class="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-      <div class="card p-5 font-semibold">
+      <div class="activity-card card p-5 font-semibold">
        <i data-lucide="book-open" aria-hidden="true" class="mb-2 h-6 w-6 text-[#1557a5]"></i><br>Revision
       </div>
       <div class="card p-5 font-semibold">
@@ -307,37 +316,6 @@
      </div>
     </div>
    </section>
-   <section id="timetable" class="section">
-    <div class="wrap">
-     <div class="flex flex-wrap items-end justify-between gap-5">
-      <div>
-       <p class="eyebrow">Plan your day</p>
-       <h2 data-template-id="timetable-title" class="canva-text mt-2 text-[#102b52]" style="color: rgb(16, 43, 82); font-weight: 700; font-style: normal; font-size: 24px;">Timetable</h2>
-       <p data-template-id="timetable-note" class="canva-text mt-3 text-[#52647a]" style="color: rgb(82, 100, 122); font-weight: 400; font-style: normal; font-size: 16px;">General daily structure only. Subject allocations and individual lesson times are to be confirmed by the centre.</p>
-      </div><button id="download-timetable" type="button" class="button button-primary">Download timetable</button>
-     </div>
-     <div class="card mt-7 overflow-x-auto">
-      <table class="w-full min-w-[680px] border-collapse text-left text-sm">
-       <caption class="p-5 text-left font-bold">
-        Monday–Friday · 7:00 a.m.–1:20 p.m. · 6 lessons per day
-       </caption>
-       <thead class="bg-[#edf5fc]">
-        <tr>
-         <th scope="col" class="p-4">Day</th>
-         <th scope="col" class="p-4">Lesson 1</th>
-         <th scope="col" class="p-4">Lesson 2</th>
-         <th scope="col" class="p-4">Lesson 3</th>
-         <th scope="col" class="p-4">Lesson 4</th>
-         <th scope="col" class="p-4">Lesson 5</th>
-         <th scope="col" class="p-4">Lesson 6</th>
-        </tr>
-       </thead>
-       <tbody id="timetable-body"></tbody>
-      </table>
-     </div>
-    </div>
-   </section>
-
    <section id="registration" data-template-id="registration-section" class="canva-section section bg-[#edf5fc]" style="background: rgb(237, 245, 252);">
     <div class="wrap grid gap-8 lg:grid-cols-[.7fr_1.3fr]">
      <div>
@@ -470,9 +448,6 @@
        <p class="mt-2 text-sm">Keep your confirmation. Payments are not verified on this website.</p>
       </div>
       <div class="card p-6">
-       <h3 class="font-bold">Timetable</h3><button id="portal-download" type="button" class="button button-outline mt-3">Download general timetable</button>
-      </div>
-      <div class="card p-6">
        <h3 class="font-bold">Notices &amp; parent updates</h3>
        <p class="mt-2 text-sm">No live notices are connected. Ask the centre about WhatsApp updates.</p><a class="mt-3 inline-block font-bold text-[#1557a5] underline" href="https://wa.me/254704514801" target="_blank" rel="noopener noreferrer">Contact on WhatsApp ↗</a>
       </div>
@@ -534,17 +509,6 @@
     }));
     backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGallery()});closeGalleryButton.addEventListener('click',closeGallery);
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGallery();if(e.key==='Tab'&&openGallery){e.preventDefault();closeGalleryButton.focus()}});
-    const days=['Monday','Tuesday','Wednesday','Thursday','Friday'];
-    const timetableBody=document.getElementById('timetable-body');
-    days.forEach(day=>{const row=document.createElement('tr');row.className='border-t border-slate-200';const head=document.createElement('th');head.scope='row';head.className='p-4 font-semibold';head.textContent=day;row.append(head);for(let i=0;i<6;i++){const cell=document.createElement('td');cell.className='p-4 text-[#52647a]';cell.textContent='To be confirmed';row.append(cell)}timetableBody.append(row)});
-    function downloadTimetable(){
-      const rows=days.map(day=>'<tr><th>'+day+'</th>'+Array(6).fill('<td>________________</td>').join('')+'</tr>').join('');
-      const doc='<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Bemcru General Timetable</title><style>body{font:15px sans-serif;color:#102b52;margin:40px}table{border-collapse:collapse;width:100%;margin-top:25px}th,td{border:1px solid #9cb6cf;padding:14px;text-align:left}th{background:#edf5fc}p{line-height:1.6}</style><h1>Bemcru Learning Center</h1><p>General daily timetable · Migosi Estate, Kisumu City</p><p>Monday–Friday · 7:00 a.m.–1:20 p.m. · 6 lessons per day<br>Upcoming holiday session: April 2027<br>Applications: Grade 10, Grade 11 and Form 4 only</p><p>Blank subject slots for the centre to complete. Individual lesson times and subjects are not yet specified.</p><table><thead><tr><th>Day</th>'+Array.from({length:6},(_,i)=>'<th>Lesson '+(i+1)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></html>';
-      const url=URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='bemcru-general-timetable.html';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
-    }
-    document.getElementById('download-timetable').addEventListener('click',downloadTimetable);
-    document.getElementById('portal-download').addEventListener('click',downloadTimetable);
-
     const form=document.getElementById('registration-form'),status=document.getElementById('registration-status'),submit=document.getElementById('submit-registration');
     const dobInput=document.getElementById('date_of_birth');
     dobInput.addEventListener('input',()=>{
